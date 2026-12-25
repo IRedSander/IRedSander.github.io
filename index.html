@@ -246,6 +246,7 @@
     }
 
     .gift-scene {
+      touch-action: manipulation;
       position: relative;
       width: 126px;
       height: 112px;
@@ -378,6 +379,7 @@
     }
 
     .envelope-scene {
+      touch-action: manipulation;
       position: relative;
       width: min(92vw, 440px);
       height: min(62vw, 290px);
@@ -944,9 +946,7 @@
         if (displayRecipientEl) displayRecipientEl.textContent = data.recipient;
         if (displayMessageEl) {
           displayMessageEl.innerHTML = '';
-          var paragraphs = String(data.message || '').split('
-
-');
+          var paragraphs = String(data.message || '').split('\n\n');
           for (var i = 0; i < paragraphs.length; i++) {
             var p = document.createElement('p');
             p.textContent = paragraphs[i];
